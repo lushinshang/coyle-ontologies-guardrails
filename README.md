@@ -13,6 +13,7 @@ Frank Coyle（UC Berkeley 講師）在 2026-11-10 AI Engineer Code Summit 的演
 - 審稿：Claude Sonnet 5.5 subagent（事實審、編輯審、驗收），Codex 唯讀審（只當線索）；最後再由一位 Sonnet 依總編輯準則潤稿並標示重點（原規範指定 Opus，本案未使用 Opus）
 - 圖片讀回：agy 與 Codex 各讀一次全部圖片，兩方都抓到一張手機版推論圖文字壓框，已修正並重新讀回
 - 插畫：Codex（imagegen）；流程圖為手寫 SVG
+- 投影片中譯（2026-12-07 增補）：影格擷取與畫面切換偵測由主控以 ffmpeg 完成；英文抄錄 agy Gemini 4 Hydrogen (High)，Claude Sonnet 5.5 subagent 對照截圖校正；翻譯 agy 初譯、Sonnet subagent 修詞、主控定稿；換字由 Codex（gpt-6.1-terra）以 Python 程式在原圖上替換文字；成圖由 agy 與 Codex 各讀回一次，與對照表逐字比對。OntoExplorer 網站畫面 4 張字小而密，保留英文原圖
 - 未使用 Opus。
 
 查證採計：講者說法以時間戳連結回原片；技術規格與產品功能以 W3C、Claude Code 等官方頁為準；只有二手來源的（如 Boris Cherny、Peter Steinberger 的引言）標為只見於二手引述。投影片內容由主控以影格親自核對後才寫進正文。
@@ -27,7 +28,8 @@ Frank Coyle（UC Berkeley 講師）在 2026-11-10 AI Engineer Code Summit 的演
 | `index.html` | 導讀網頁（可直接開啟） |
 | `translation-zh.html` | 全文繁中譯本（非官方） |
 | `player.html` | 中英雙語字幕播放器（嵌入 YouTube） |
-| `images/` | 封面與插畫（PNG，16:9／9:16）、流程圖（SVG，桌面／手機） |
+| `slides-zh.html` | 講者投影片繁中版（35 張，31 張換成繁中、4 張網站畫面保留英文；附英文原圖與影片時間） |
+| `images/` | 封面與插畫（PNG，16:9／9:16）、流程圖（SVG，桌面／手機）、投影片 `slide-NN-zh.png`／`slide-NN-en.png` |
 | `share_post.md` | 分享短文 |
 
 ## 原始資料
@@ -44,3 +46,5 @@ Frank Coyle（UC Berkeley 講師）在 2026-11-10 AI Engineer Code Summit 的演
 ## 狀態
 
 2026-12-07 發布：https://lushinshang.github.io/coyle-ontologies-guardrails/（導讀）、https://lushinshang.github.io/coyle-ontologies-guardrails/translation-zh.html（全文譯本）、https://lushinshang.github.io/coyle-ontologies-guardrails/player.html（雙語字幕播放器）。
+
+2026-12-08 增補投影片中譯頁：https://lushinshang.github.io/coyle-ontologies-guardrails/slides-zh.html；導讀第一、七節改用繁中投影片。

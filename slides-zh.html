@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>投影片中譯：Ontologies as Guardrails for Agents</title>
+<meta name="description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉講者投影片繁中版：AI 擷取、翻譯並在原圖上換字。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="投影片中譯：Ontologies as Guardrails for Agents">
+<meta property="og:description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉講者投影片繁中版：AI 擷取、翻譯並在原圖上換字。">
+<meta property="og:image" content="https://lushinshang.github.io/coyle-ontologies-guardrails/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="投影片中譯：Ontologies as Guardrails for Agents">
+<meta name="twitter:description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉講者投影片繁中版：AI 擷取、翻譯並在原圖上換字。">
+<meta name="twitter:image" content="https://lushinshang.github.io/coyle-ontologies-guardrails/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/coyle-ontologies-guardrails/slides-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="開場：兩條脈絡與盒中大腦">開場：兩條脈絡與盒中大腦</a></li><li><a href="#sec-2" title="迴圈：agent 怎麼運作、護欄放哪裡">迴圈：agent 怎麼運作、護欄放哪裡</a></li><li><a href="#sec-3" title="本體是什麼：從存在到熱狗">本體是什麼：從存在到熱狗</a></li><li><a href="#sec-4" title="起步：借用既有詞彙">起步：借用既有詞彙</a></li><li><a href="#sec-5" title="推論：階層、屬性與知識圖譜">推論：階層、屬性與知識圖譜</a></li><li><a href="#sec-6" title="護欄工具：同一張退款單層層把關">護欄工具：同一張退款單層層把關</a></li><li><a href="#sec-7" title="收尾">收尾</a></li><li><a href="#sec-8" title="製作說明">製作說明</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">投影片中譯（非官方）</p>
+<h1>投影片中譯：Ontologies as Guardrails for Agents</h1>
+<p class="byline">原演講：AI Engineer，2026-11-29 上傳　投影片整理：2026-12-07</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁投影片的擷取、抄錄、翻譯與換字都由 AI 模型完成，未經人工逐字校對；程式碼、RDF 語法與專名保留英文。原投影片版權屬講者 Frank Coyle 與 AI Engineer，若有出入以原片為準。</p></aside>
+<p>Frank Coyle 在 AI Engineer Code Summit 演講〈Ontologies as Guardrails for Agents〉的投影片，依出現順序排列。每張是把英文換成台灣繁體中文的版本，點圖可放大；圖說附影片時間與英文原圖。</p>
+<p>相關頁面：<a href="index.html">深度導讀</a>　<a href="translation-zh.html">全文譯本</a>　<a href="player.html">雙語字幕播放器</a></p>
+<h2 id="sec-1">開場：兩條脈絡與盒中大腦</h2>
+<h3>第 1 張　AI ENGINEER CODE – Agent 與軟體工廠議程</h3>
+<figure class="section-figure"><img src="images/slide-01-zh.webp" alt="投影片第 1 張繁中版：AI ENGINEER CODE – Agent 與軟體工廠議程；從共享語言到；可強制執行的契約；以本體作為 agent 的護欄；內部是機率式推理，外部是邏輯護欄。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 1 張繁中版：AI ENGINEER CODE – Agent 與軟體工廠議程；從共享語言到；可強制執行的契約；以本體作為 agent 的護欄；內部是機率式推理，外部是邏輯護欄。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=98s" target="_blank" rel="noopener noreferrer">01:38</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-01-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 2 張　兩條脈絡</h3>
+<figure class="section-figure"><img src="images/slide-02-zh.webp" alt="投影片第 2 張繁中版：兩條脈絡；一個機率式基底，一個符號式基底。；AGENT；神經網路脈絡；McCarthy (1956) — 創造「人工智慧」一詞；Selfridge (1959) — Pandemonium：互相競爭的「小惡魔」；Minsky (1986) — 《心智社會》；智慧是許多自主個體，而不是單一整體。；RUSSELL &amp; NORVIG — 理性 agent；感知；決策；行動；建立在機率式神經網路上——提出最可能的事。；本體；符號脈絡；起源：探討「存在」的哲學——什麼存在，又如何分類；Aristotle（約西元前 350 年）；《範疇篇》——存在的種類；Quine (1948)" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 2 張繁中版：兩條脈絡；一個機率式基底，一個符號式基底。；AGENT；神經網路脈絡；McCarthy (1956) — 創造「人工智慧」一詞；Selfridge (1959) — Pandemonium：互相競爭的「小惡魔」；Minsky (1986) — 《心智社會》；智慧是許多自主個體，而不是單一整體。；RUSSELL &amp; NORVIG — 理性 agent；感知；決策；行動；建立在機率式神經網路上——提出最可能的事。；本體；符號脈絡；起源：探討「存在」的哲學——什麼存在，又如何分類；Aristotle（約西元前 350 年）；《範疇篇》——存在的種類；Quine (1948)"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=110s" target="_blank" rel="noopener noreferrer">01:50</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-02-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 3 張　匯流：神經符號 AI</h3>
+<figure class="section-figure"><img src="images/slide-03-zh.webp" alt="投影片第 3 張繁中版：匯流：神經符號 AI；兩條脈絡單獨都不夠——AI 誕生時的裂痕，終於癒合。；AGENT；機率式引擎。強大但不確定——在只懂一部分的領域裡推理。；它提議。；本體；形式化的護欄。可信但僵硬——在有界領域上運用符號與邏輯。；它准許。；神經符號 AI——在形式化護欄內運作的機率式 agent；agent 提議，本體准許，這就是兩者的綜合。；機率式推理在內，邏輯約束在外。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 3 張繁中版：匯流：神經符號 AI；兩條脈絡單獨都不夠——AI 誕生時的裂痕，終於癒合。；AGENT；機率式引擎。強大但不確定——在只懂一部分的領域裡推理。；它提議。；本體；形式化的護欄。可信但僵硬——在有界領域上運用符號與邏輯。；它准許。；神經符號 AI——在形式化護欄內運作的機率式 agent；agent 提議，本體准許，這就是兩者的綜合。；機率式推理在內，邏輯約束在外。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=170s" target="_blank" rel="noopener noreferrer">02:50</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-03-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 4 張　為什麼與 LLM 互動時，需要「知識」來釐清事情？</h3>
+<figure class="section-figure"><img src="images/slide-04-zh.webp" alt="投影片第 4 張繁中版：為什麼與 LLM 互動時，需要「知識」來釐清事情？；LLM 不是擁有超級智慧嗎？" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 4 張繁中版：為什麼與 LLM 互動時，需要「知識」來釐清事情？；LLM 不是擁有超級智慧嗎？"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=209s" target="_blank" rel="noopener noreferrer">03:29</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-04-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 5 張　LLM 不儲存事實</h3>
+<figure class="section-figure"><img src="images/slide-05-zh.webp" alt="投影片第 5 張繁中版：LLM 不儲存事實" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 5 張繁中版：LLM 不儲存事實"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=232s" target="_blank" rel="noopener noreferrer">03:52</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-05-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 6 張　LLM 只是「盒中大腦」……</h3>
+<figure class="section-figure"><img src="images/slide-06-zh.webp" alt="投影片第 6 張繁中版：LLM 只是「盒中大腦」……；那大家到底在慌什麼！" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 6 張繁中版：LLM 只是「盒中大腦」……；那大家到底在慌什麼！"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=310s" target="_blank" rel="noopener noreferrer">05:10</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-06-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-2">迴圈：agent 怎麼運作、護欄放哪裡</h2>
+<h3>第 7 張　AI 重新發現了迴圈——</h3>
+<figure class="section-figure"><img src="images/slide-07-zh.webp" alt="投影片第 7 張繁中版：AI 重新發現了迴圈——；圖靈可計算運算的基礎；BÖHM–JACOPINI（1966）—— 每種圖靈完備的程式語言都需要三樣東西；循序；先做這個，再做那個；條件；if / then；迴圈；重複直到完成；60 年後 ↓；新典範就是迴圈；「我的工作就是寫迴圈。」；Boris Cherny · Claude Code 打造者，Anthropic；「設計能向你的 agent 發出提示詞的迴圈。」；Peter Steinberger · OpenClaw 打造者" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 7 張繁中版：AI 重新發現了迴圈——；圖靈可計算運算的基礎；BÖHM–JACOPINI（1966）—— 每種圖靈完備的程式語言都需要三樣東西；循序；先做這個，再做那個；條件；if / then；迴圈；重複直到完成；60 年後 ↓；新典範就是迴圈；「我的工作就是寫迴圈。」；Boris Cherny · Claude Code 打造者，Anthropic；「設計能向你的 agent 發出提示詞的迴圈。」；Peter Steinberger · OpenClaw 打造者"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=358s" target="_blank" rel="noopener noreferrer">05:58</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-07-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 8 張　迴圈</h3>
+<figure class="section-figure"><img src="images/slide-08-zh.webp" alt="投影片第 8 張繁中版：迴圈；幕後運作；agent 會盲目照 LLM 說的做——不管對錯⋯⋯這正是本體能幫上忙的地方" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 8 張繁中版：迴圈；幕後運作；agent 會盲目照 LLM 說的做——不管對錯⋯⋯這正是本體能幫上忙的地方"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=455s" target="_blank" rel="noopener noreferrer">07:35</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-08-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 9 張　agent 迴圈就是資料流</h3>
+<figure class="section-figure"><img src="images/slide-09-zh.webp" alt="投影片第 9 張繁中版：agent 迴圈就是資料流；agent 迴圈；同一個迴圈，由左到右攤開；1 收集；5 更新；2 推理；重複到完成為止；4 觀察；3 行動；攤開；設置護欄的機會；1；收集脈絡；2；推理（LLM）；3；行動（工具呼叫）；4；觀察結果；5；更新狀態；輸出餵給下一輪；每個泡泡轉換資料，每支箭頭傳送資料。繞迴圈一圈＝管線由左到右跑一次。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 9 張繁中版：agent 迴圈就是資料流；agent 迴圈；同一個迴圈，由左到右攤開；1 收集；5 更新；2 推理；重複到完成為止；4 觀察；3 行動；攤開；設置護欄的機會；1；收集脈絡；2；推理（LLM）；3；行動（工具呼叫）；4；觀察結果；5；更新狀態；輸出餵給下一輪；每個泡泡轉換資料，每支箭頭傳送資料。繞迴圈一圈＝管線由左到右跑一次。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=561s" target="_blank" rel="noopener noreferrer">09:21</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-09-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 10 張　在 agentic 迴圈中安排護欄</h3>
+<figure class="section-figure"><img src="images/slide-10-zh.webp" alt="投影片第 10 張繁中版：在 agentic 迴圈中安排護欄；模型回應提示詞，指定要呼叫的工具與參數；工具執行；兩道關卡，一個純工具；context_list — 目前為止的對話；迴圈每輪讓它變長。；關卡 1 — 輸入；工具執行前。；驗證呼叫的結構。；Pydantic；關卡 2 — 輸出；工具執行後。；驗證結果的一致性。；本體 + SPARQL、SHACL、SWRL；查詢 · 形狀約束 · 規則" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 10 張繁中版：在 agentic 迴圈中安排護欄；模型回應提示詞，指定要呼叫的工具與參數；工具執行；兩道關卡，一個純工具；context_list — 目前為止的對話；迴圈每輪讓它變長。；關卡 1 — 輸入；工具執行前。；驗證呼叫的結構。；Pydantic；關卡 2 — 輸出；工具執行後。；驗證結果的一致性。；本體 + SPARQL、SHACL、SWRL；查詢 · 形狀約束 · 規則"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=594s" target="_blank" rel="noopener noreferrer">09:54</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-10-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 11 張　HOOKS = 設置護欄的機會</h3>
+<figure class="section-figure"><img src="images/slide-11-zh.webp" alt="投影片第 11 張繁中版：HOOKS = 設置護欄的機會；以下每個事件，都是 harness 執行你的 hook 程式碼的時機。；工作階段；提示詞與輪次；工具呼叫；SUBAGENT 與任務；脈絡與記憶；模型；環境；使用者互動；橘色 = 關鍵護欄點：篩檢提示詞、把關呼叫、核准呼叫、檢查結果、守住收尾。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 11 張繁中版：HOOKS = 設置護欄的機會；以下每個事件，都是 harness 執行你的 hook 程式碼的時機。；工作階段；提示詞與輪次；工具呼叫；SUBAGENT 與任務；脈絡與記憶；模型；環境；使用者互動；橘色 = 關鍵護欄點：篩檢提示詞、把關呼叫、核准呼叫、檢查結果、守住收尾。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=700s" target="_blank" rel="noopener noreferrer">11:40</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-11-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-3">本體是什麼：從存在到熱狗</h2>
+<h3>第 12 張　本體</h3>
+<figure class="section-figure"><img src="images/slide-12-zh.webp" alt="投影片第 12 張繁中版：本體；存在的本質是什麼？；τὸ τί ἦν εἶναι；是其所是；「求知是人的天性。」" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 12 張繁中版：本體；存在的本質是什麼？；τὸ τί ἦν εἶναι；是其所是；「求知是人的天性。」"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=806s" target="_blank" rel="noopener noreferrer">13:26</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-12-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 13 張　到底</h3>
+<figure class="section-figure"><img src="images/slide-13-zh.webp" alt="投影片第 13 張繁中版：到底；熱狗；算三明治嗎？" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 13 張繁中版：到底；熱狗；算三明治嗎？"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=845s" target="_blank" rel="noopener noreferrer">14:05</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-13-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 14 張　資訊階層</h3>
+<figure class="section-figure"><img src="images/slide-14-zh.webp" alt="投影片第 14 張繁中版：資訊階層；治理與合規：強制執行限制、規則與政策。確保整個系統的資料一致、安全與品質。管理存取權限與版本。；鏈結資料結構：表示並連結實體、實體的屬性與關係。在圖資料庫中儲存大量事實資訊。；語意模型：定義類別、屬性與複雜公理。讓資料能進行進階推理、推論與自動化邏輯。；受控詞彙表：一組意義一致、經過定義的詞彙。包含所有系統元素的偏好標籤、同義詞與定義。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 14 張繁中版：資訊階層；治理與合規：強制執行限制、規則與政策。確保整個系統的資料一致、安全與品質。管理存取權限與版本。；鏈結資料結構：表示並連結實體、實體的屬性與關係。在圖資料庫中儲存大量事實資訊。；語意模型：定義類別、屬性與複雜公理。讓資料能進行進階推理、推論與自動化邏輯。；受控詞彙表：一組意義一致、經過定義的詞彙。包含所有系統元素的偏好標籤、同義詞與定義。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=924s" target="_blank" rel="noopener noreferrer">15:24</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-14-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-4">起步：借用既有詞彙</h2>
+<h3>第 15 張　如何為你的組織快速建立本體</h3>
+<figure class="section-figure"><img src="images/slide-15-zh.webp" alt="投影片第 15 張繁中版：如何為你的組織快速建立本體；兩種做法——並不衝突。在中間會合，並重用既有成果。；由上而下 · 專家定義實體、屬性、關係與約束；「專家系統 2.0」；重用——通用；Schema.org；Org, Person, Product；FOAF；人與組織；Dublin Core；文件與詮釋資料；SKOS；概念與分類體系；選用；顧客；下單；訂單；退款；包含；退款單；商品；選用；重用——廣域與領域；Wikidata；人工整理的世界實體；DBpedia；擷取自 Wikipedia；FIBO；金融；GoodRelations；電子商務；由下而上 · 從文件與評論擷取——NER／LLM 探勘" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 15 張繁中版：如何為你的組織快速建立本體；兩種做法——並不衝突。在中間會合，並重用既有成果。；由上而下 · 專家定義實體、屬性、關係與約束；「專家系統 2.0」；重用——通用；Schema.org；Org, Person, Product；FOAF；人與組織；Dublin Core；文件與詮釋資料；SKOS；概念與分類體系；選用；顧客；下單；訂單；退款；包含；退款單；商品；選用；重用——廣域與領域；Wikidata；人工整理的世界實體；DBpedia；擷取自 Wikipedia；FIBO；金融；GoodRelations；電子商務；由下而上 · 從文件與評論擷取——NER／LLM 探勘"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=984s" target="_blank" rel="noopener noreferrer">16:24</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-15-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 16 張　本體擋拆：</h3>
+<figure class="section-figure"><img src="images/slide-16-zh.webp" alt="投影片第 16 張繁中版：本體擋拆：；從概念掩護到實戰灌籃；階段 1：擋 — 用既有的語意標準做掩護。；階段 2：拆 — 順勢切入結構化關係，付諸行動。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 16 張繁中版：本體擋拆：；從概念掩護到實戰灌籃；階段 1：擋 — 用既有的語意標準做掩護。；階段 2：拆 — 順勢切入結構化關係，付諸行動。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1059s" target="_blank" rel="noopener noreferrer">17:39</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-16-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 17 張　借用現成詞彙，開始建分類體系</h3>
+<figure class="section-figure"><img src="images/slide-17-zh.webp" alt="投影片第 17 張繁中版：借用現成詞彙，開始建分類體系；三套知名詞彙表，已涵蓋 agent 談論的大部分內容。；FOAF；人物；Person · name · knows；顧客是誰；schema.org；商務；Order · customer · status；他們買了什麼；SKOS；分類體系；Concept · broader · narrower；退款原因如何分層；ex:ana 出現在兩套詞彙表中：同一個識別符，自由混用。SKOS 負責編排概念。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 17 張繁中版：借用現成詞彙，開始建分類體系；三套知名詞彙表，已涵蓋 agent 談論的大部分內容。；FOAF；人物；Person · name · knows；顧客是誰；schema.org；商務；Order · customer · status；他們買了什麼；SKOS；分類體系；Concept · broader · narrower；退款原因如何分層；ex:ana 出現在兩套詞彙表中：同一個識別符，自由混用。SKOS 負責編排概念。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1085s" target="_blank" rel="noopener noreferrer">18:05</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-17-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 18 張　OntoExplorer 示範畫面（1/4）</h3>
+<figure class="section-figure"><img src="images/slide-18-en.webp" alt="投影片第 18 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 18 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1119s" target="_blank" rel="noopener noreferrer">18:39</a>　網站操作畫面，小字密集，維持英文原圖</figcaption></figure>
+<h3>第 19 張　OntoExplorer 示範畫面（2/4）</h3>
+<figure class="section-figure"><img src="images/slide-19-en.webp" alt="投影片第 19 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 19 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1152s" target="_blank" rel="noopener noreferrer">19:12</a>　網站操作畫面，小字密集，維持英文原圖</figcaption></figure>
+<h3>第 20 張　OntoExplorer 示範畫面（3/4）</h3>
+<figure class="section-figure"><img src="images/slide-20-en.webp" alt="投影片第 20 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 20 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1190s" target="_blank" rel="noopener noreferrer">19:50</a>　網站操作畫面，小字密集，維持英文原圖</figcaption></figure>
+<h3>第 21 張　OntoExplorer 示範畫面（4/4）</h3>
+<figure class="section-figure"><img src="images/slide-21-en.webp" alt="投影片第 21 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 21 張：講者自家工具 OntoExplorer 的網站操作畫面（英文原圖）"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1203s" target="_blank" rel="noopener noreferrer">20:03</a>　網站操作畫面，小字密集，維持英文原圖</figcaption></figure>
+<h2 id="sec-5">推論：階層、屬性與知識圖譜</h2>
+<h3>第 22 張　本體第 1 步：找出階層</h3>
+<figure class="section-figure"><img src="images/slide-22-zh.webp" alt="投影片第 22 張繁中版：本體第 1 步：找出階層；每個子類別也都是其父類別；⇒ 每個 EliteCustomer 都是 Person；更多階層；Product → Physical, Digital；Order → ReturnOrder；借來的類別可以當自家階層的頂端。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 22 張繁中版：本體第 1 步：找出階層；每個子類別也都是其父類別；⇒ 每個 EliteCustomer 都是 Person；更多階層；Product → Physical, Digital；Order → ReturnOrder；借來的類別可以當自家階層的頂端。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1233s" target="_blank" rel="noopener noreferrer">20:33</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-22-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 23 張　本體第 2 步：定義屬性</h3>
+<figure class="section-figure"><img src="images/slide-23-zh.webp" alt="投影片第 23 張繁中版：本體第 2 步：定義屬性；rdfs:domain 與 rdfs:range 讓推論器推得事物是什麼；定義域；值域；給定一項事實：；推論器推得：；經由 subClassOf；RDFS 只推論、從不拒絕；抓出錯誤資料是 SHACL 的工作。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 23 張繁中版：本體第 2 步：定義屬性；rdfs:domain 與 rdfs:range 讓推論器推得事物是什麼；定義域；值域；給定一項事實：；推論器推得：；經由 subClassOf；RDFS 只推論、從不拒絕；抓出錯誤資料是 SHACL 的工作。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1267s" target="_blank" rel="noopener noreferrer">21:07</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-23-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 24 張　OWL：有行為的屬性</h3>
+<figure class="section-figure"><img src="images/slide-24-zh.webp" alt="投影片第 24 張繁中版：OWL：有行為的屬性；宣告屬性怎麼運作，推論器就會得出結論。虛線 = 推論所得。；遞移；丹佛；科羅拉多；美國；丹佛在美國境內；反向；一項事實，兩個方向讀；函數；兩個名字，同一個實體" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 24 張繁中版：OWL：有行為的屬性；宣告屬性怎麼運作，推論器就會得出結論。虛線 = 推論所得。；遞移；丹佛；科羅拉多；美國；丹佛在美國境內；反向；一項事實，兩個方向讀；函數；兩個名字，同一個實體"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1325s" target="_blank" rel="noopener noreferrer">22:05</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-24-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 25 張　屬性也是實體</h3>
+<figure class="section-figure"><img src="images/slide-25-zh.webp" alt="投影片第 25 張繁中版：屬性也是實體；所以屬性也能帶著自己的出處：誰定義、何時定義、出自哪裡。；agent 依賴某個詞彙之前，可以先確認定義可信且是最新的。；單一事實的出處？用 RDF 1.2 的 triple terms。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 25 張繁中版：屬性也是實體；所以屬性也能帶著自己的出處：誰定義、何時定義、出自哪裡。；agent 依賴某個詞彙之前，可以先確認定義可信且是最新的。；單一事實的出處？用 RDF 1.2 的 triple terms。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1398s" target="_blank" rel="noopener noreferrer">23:18</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-25-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 26 張　第 3 步：知識圖譜</h3>
+<figure class="section-figure"><img src="images/slide-26-zh.webp" alt="投影片第 26 張繁中版：第 3 步：知識圖譜；分類體系 → 本體 → 知識圖譜；本體 + 事實；事實，寫成三元組；每個三元組就是一條邊。；本體 / 分類體系；資料" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 26 張繁中版：第 3 步：知識圖譜；分類體系 → 本體 → 知識圖譜；本體 + 事實；事實，寫成三元組；每個三元組就是一條邊。；本體 / 分類體系；資料"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1446s" target="_blank" rel="noopener noreferrer">24:06</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-26-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-6">護欄工具：同一張退款單層層把關</h2>
+<h3>第 27 張　這些工具為護欄提供依據</h3>
+<figure class="section-figure"><img src="images/slide-27-zh.webp" alt="投影片第 27 張繁中版：這些工具為護欄提供依據；以底層分類體系為前提的支援技術；Pydantic；關卡 1；呼叫格式正確嗎？；從分類體系讀取允許的值；SHACL；關卡 2；資料符合形狀嗎？；從本體讀取類別與屬性；SPARQL；關卡 2；說法屬實嗎？；從知識圖譜讀取事實；SWRL；推導事實；政策允許什麼？；從本體讀取類別與關係；本體；分類體系 → 本體 → 知識圖譜" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 27 張繁中版：這些工具為護欄提供依據；以底層分類體系為前提的支援技術；Pydantic；關卡 1；呼叫格式正確嗎？；從分類體系讀取允許的值；SHACL；關卡 2；資料符合形狀嗎？；從本體讀取類別與屬性；SPARQL；關卡 2；說法屬實嗎？；從知識圖譜讀取事實；SWRL；推導事實；政策允許什麼？；從本體讀取類別與關係；本體；分類體系 → 本體 → 知識圖譜"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1455s" target="_blank" rel="noopener noreferrer">24:15</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-27-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 28 張　以 Pydantic 作為護欄</h3>
+<figure class="section-figure"><img src="images/slide-28-zh.webp" alt="投影片第 28 張繁中版：以 Pydantic 作為護欄；工具呼叫執行前先檢查。；PYDANTIC 模型；agent 說；護欄；ValidationError：3 個錯誤。；呼叫已攔下。；ID 格式錯、超過上限、原因不在分類體系內。；用途：在任何東西執行前，拒絕格式錯誤的工具呼叫。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 28 張繁中版：以 Pydantic 作為護欄；工具呼叫執行前先檢查。；PYDANTIC 模型；agent 說；護欄；ValidationError：3 個錯誤。；呼叫已攔下。；ID 格式錯、超過上限、原因不在分類體系內。；用途：在任何東西執行前，拒絕格式錯誤的工具呼叫。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1478s" target="_blank" rel="noopener noreferrer">24:38</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-28-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 29 張　以 SHACL 作為護欄</h3>
+<figure class="section-figure"><img src="images/slide-29-zh.webp" alt="投影片第 29 張繁中版：以 SHACL 作為護欄；在資料寫入前先檢查。；SHACL 形狀；agent 說；寫入 ex:refund8，原因填 &quot;ChangedMind&quot;，未附訂單。；護欄；2 項違規：缺訂單、原因不在允許值內。；拒絕寫入。；RDFS 與 OWL 推論；SHACL 拒絕。；用途：；強制圖譜資料的必填欄位與允許值。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 29 張繁中版：以 SHACL 作為護欄；在資料寫入前先檢查。；SHACL 形狀；agent 說；寫入 ex:refund8，原因填 &quot;ChangedMind&quot;，未附訂單。；護欄；2 項違規：缺訂單、原因不在允許值內。；拒絕寫入。；RDFS 與 OWL 推論；SHACL 拒絕。；用途：；強制圖譜資料的必填欄位與允許值。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1500s" target="_blank" rel="noopener noreferrer">25:00</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-29-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 30 張　以 SPARQL 作為護欄</h3>
+<figure class="section-figure"><img src="images/slide-30-zh.webp" alt="投影片第 30 張繁中版：以 SPARQL 作為護欄；agent 回答前，先查詢圖譜。；ASK 查詢；agent 說；「訂單 A-91 是 Raj 下的。」；護欄；ASK → true。圖譜記錄的是 Ana。；回答被擋下。；完全沒有紀錄 → false。未知不等於錯。；用途：說法送到使用者面前之前，先對照已知事實查核。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 30 張繁中版：以 SPARQL 作為護欄；agent 回答前，先查詢圖譜。；ASK 查詢；agent 說；「訂單 A-91 是 Raj 下的。」；護欄；ASK → true。圖譜記錄的是 Ana。；回答被擋下。；完全沒有紀錄 → false。未知不等於錯。；用途：說法送到使用者面前之前，先對照已知事實查核。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1511s" target="_blank" rel="noopener noreferrer">25:11</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-30-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 31 張　以 SWRL 作為護欄</h3>
+<figure class="section-figure"><img src="images/slide-31-zh.webp" alt="投影片第 31 張繁中版：以 SWRL 作為護欄；從事實推導出政策允許什麼。；SWRL 規則；agent 說；「正在自動核准 refund9。」；護欄；refund9 沒有 AutoApproved 事實。；轉交真人處理。；refund7 符合：菁英顧客、商品受損。；用途：把商業政策變成 agent 無法靠話術繞過的規則。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 31 張繁中版：以 SWRL 作為護欄；從事實推導出政策允許什麼。；SWRL 規則；agent 說；「正在自動核准 refund9。」；護欄；refund9 沒有 AutoApproved 事實。；轉交真人處理。；refund7 符合：菁英顧客、商品受損。；用途：把商業政策變成 agent 無法靠話術繞過的規則。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1520s" target="_blank" rel="noopener noreferrer">25:20</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-31-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 32 張　短暫岔題</h3>
+<figure class="section-figure"><img src="images/slide-32-zh.webp" alt="投影片第 32 張繁中版：短暫岔題；那政策與；治理呢？；ODRL；誰在什麼條件下可以做什麼；PROV-O；誰在何時、根據什麼做了什麼" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 32 張繁中版：短暫岔題；那政策與；治理呢？；ODRL；誰在什麼條件下可以做什麼；PROV-O；誰在何時、根據什麼做了什麼"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1536s" target="_blank" rel="noopener noreferrer">25:36</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-32-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 33 張　用 ODRL 表達政策</h3>
+<figure class="section-figure"><img src="images/slide-33-zh.webp" alt="投影片第 33 張繁中版：用 ODRL 表達政策；Open Digital Rights Language（W3C）：把許可、禁止與義務寫成資料。；ODRL 政策；agent 說；「對 A-91 核發 $900 退款。」；政策檢查；$900 超出 payAmount ≤ 500 的上限。；不允許。；獲准的退款附帶義務：通知。；用途：誰可以做什麼、在什麼條件下、負有什麼義務。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 33 張繁中版：用 ODRL 表達政策；Open Digital Rights Language（W3C）：把許可、禁止與義務寫成資料。；ODRL 政策；agent 說；「對 A-91 核發 $900 退款。」；政策檢查；$900 超出 payAmount ≤ 500 的上限。；不允許。；獲准的退款附帶義務：通知。；用途：誰可以做什麼、在什麼條件下、負有什麼義務。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1543s" target="_blank" rel="noopener noreferrer">25:43</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-33-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h3>第 34 張　以 PROV-O 記錄出處</h3>
+<figure class="section-figure"><img src="images/slide-34-zh.webp" alt="投影片第 34 張繁中版：以 PROV-O 記錄出處；出處：記錄誰做了某樣東西、怎麼做、根據什麼。；PROV-O 紀錄；稽核人員問；「誰核准了 refund7，依據哪條政策？」；出處回答；由退款 agent 執行的 Run 42，；代表 C 博士，依據 refundPolicy。；實體 · 活動 · agent：PROV 的核心。；用途：agent 邊做邊寫下的稽核軌跡，可用 SPARQL 查詢。" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 34 張繁中版：以 PROV-O 記錄出處；出處：記錄誰做了某樣東西、怎麼做、根據什麼。；PROV-O 紀錄；稽核人員問；「誰核准了 refund7，依據哪條政策？」；出處回答；由退款 agent 執行的 Run 42，；代表 C 博士，依據 refundPolicy。；實體 · 活動 · agent：PROV 的核心。；用途：agent 邊做邊寫下的稽核軌跡，可用 SPARQL 查詢。"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1545s" target="_blank" rel="noopener noreferrer">25:45</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-34-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-7">收尾</h2>
+<h3>第 35 張　我的教學理念</h3>
+<figure class="section-figure"><img src="images/slide-35-zh.webp" alt="投影片第 35 張繁中版：我的教學理念；沒有什麼是錯誤。；沒有贏，也沒有失敗。；只有創作。；Sister Corita Kent · 第 6 條規則，《給學生與老師的一些規則》（1967）；藝術家、教育家與修女——經作曲家 John Cage 推廣而廣為人知" width="1472" height="745" loading="lazy" style="--ar-d:1472/745" tabindex="0" role="button" aria-label="放大圖片：投影片第 35 張繁中版：我的教學理念；沒有什麼是錯誤。；沒有贏，也沒有失敗。；只有創作。；Sister Corita Kent · 第 6 條規則，《給學生與老師的一些規則》（1967）；藝術家、教育家與修女——經作曲家 John Cage 推廣而廣為人知"><figcaption>影片 <a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1552s" target="_blank" rel="noopener noreferrer">25:52</a>　<a href="https://lushinshang.github.io/coyle-ontologies-guardrails/images/slide-35-en.webp" target="_blank" rel="noopener noreferrer">英文原圖</a></figcaption></figure>
+<h2 id="sec-8">製作說明</h2>
+<p>投影片時間點由畫面切換偵測取得，每張取該段結束前的完整畫面並裁去講者與會場畫面；英文抄錄由 Gemini 4 Hydrogen（agy）完成、Claude Sonnet 5.5 對照截圖校正；翻譯由 agy 初譯、Sonnet 修詞、主控定稿；換字由 Codex（gpt-6.1-terra）以程式在原圖上替換文字。成圖經 agy 與 Codex 讀回比對對照表。未經人工逐字校對。</p>
+</article></main>
+<footer>
+<p>本頁為非官方繁體中文投影片，擷取、翻譯與換字由 AI 模型完成，未經人工逐字校對。原投影片版權屬講者 Frank Coyle 與 AI Engineer，僅供閱讀與研究；若有出入，以原片為準。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

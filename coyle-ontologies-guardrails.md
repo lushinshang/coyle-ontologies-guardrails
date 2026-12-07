@@ -43,6 +43,9 @@ Coyle 把今天的 AI 拆成兩條血脈（[01:43](https://www.youtube.com/watch
 
 兩條線在今天會合，名字叫神經符號 AI（neuro-symbolic AI）（[02:50](https://www.youtube.com/watch?v=438fSpJ-FjE&t=170s)）。投影片上的分工寫得很清楚：agent 是機率引擎，「它提議」；本體是形式化的護欄，「它准許」。Coyle 說，有一種理解方式是「probabilistic reasoning on the inside, logical constraints on the outside」（[03:12](https://www.youtube.com/watch?v=438fSpJ-FjE&t=192s)）。
 
+![投影片「匯流：神經符號 AI」繁中版：左邊 agent 是機率式引擎，強大但不確定，「它提議」；右邊本體是形式化的護欄，可信但僵硬，「它准許」；下方寫著機率式推理在內，邏輯約束在外](images/slide-03-zh.webp)
+*講者投影片（約 02:50），英文由 AI 換成繁中；全部 35 張見[投影片中譯](slides-zh.html)。*
+
 為什麼需要外層那一圈？Coyle 的回答很直接：**LLM 不存事實，它不是資料庫**（[03:53](https://www.youtube.com/watch?v=438fSpJ-FjE&t=233s)）。模型讀進了網路、文件、書，這些知識住在一個由嵌入向量定義的多維空間裡，模型在那裡找最可能的答案，而不是去查一筆紀錄（[04:17](https://www.youtube.com/watch?v=438fSpJ-FjE&t=257s)）。所以在 Coyle 看來，**幻覺不是缺陷，是系統的一部分**，因為它本來就是機率式的（[04:41](https://www.youtube.com/watch?v=438fSpJ-FjE&t=281s)）。
 
 Coyle 拿人類自己來比：人也不是事實機器，會夢想未來、想像不在眼前的事（[04:51](https://www.youtube.com/watch?v=438fSpJ-FjE&t=291s)）。接著替 LLM 定了一個貫穿全場的形象：盒中大腦，token 進、token 出，就是這樣而已（[05:04](https://www.youtube.com/watch?v=438fSpJ-FjE&t=304s)）。
@@ -122,6 +125,9 @@ Coyle 特別點出一件很多人沒注意的事：關聯式資料庫的實體�
 - SWRL（Semantic Web Rule Language）：用「如果…則…」的規則從既有事實推出新事實
 - ODRL（Open Digital Rights Language）：描述誰在什麼條件下被允許、被禁止或負有什麼義務
 
+![投影片「這些工具為護欄提供依據」繁中版：Pydantic、SHACL、SPARQL、SWRL 四張卡片，分別從分類體系、本體、知識圖譜、本體讀取資料，底座是分類體系、本體、知識圖譜](images/slide-27-zh.webp)
+*講者投影片（約 24:15），英文由 AI 換成繁中。*
+
 投影片準備得比口頭說明詳細得多，每一張都用同一個退款 agent 示範「agent 說了什麼、護欄怎麼處理」。把幾張投影片並排，本文整理成下表：
 
 | 工具 | 檢查什麼 | 投影片上的 agent 說了什麼 | 範例系統的處置 |
@@ -132,8 +138,8 @@ Coyle 特別點出一件很多人沒注意的事：關聯式資料庫的實體�
 | SWRL | 從事實推導政策允許什麼 | 「自動核准退款 refund9」 | 圖譜裡推不出 refund9 符合自動核准，轉給真人處理 |
 | ODRL | 誰在什麼條件下可以做什麼 | 「對 A-91 退款 900 美元」 | 超過 500 的上限，不允許；允許的退款附帶「通知」義務 |
 
-![SWRL 投影片：左邊是規則「菁英顧客、該顧客下的訂單、理由為 Damaged，則自動核准」，右邊 agent 說「自動核准 refund9」，護欄回應圖譜裡沒有 refund9 自動核准的事實，轉給真人處理](images/slide-swrl.webp)
-*講者投影片（約 25:22），SWRL 那一張；畫面已裁切，只留投影片。*
+![投影片「以 SWRL 作為護欄」繁中版：左邊是規則「菁英顧客、該顧客下的訂單、理由為 Damaged，則自動核准」，右邊 agent 說「正在自動核准 refund9」，護欄回應 refund9 沒有 AutoApproved 事實，轉交真人處理](images/slide-31-zh.webp)
+*講者投影片（約 25:22），SWRL 那一張；英文由 AI 換成繁中，畫面已裁切，只留投影片。*
 
 最後一欄是投影片範例系統的處置方式。SPARQL 只回答「資料裡有沒有」，SWRL 只推出新事實，ODRL 只表達權限與義務；**擋下、轉人工、通知這些動作，是應用程式依查詢結果自己決定的**。
 
@@ -174,9 +180,9 @@ Coyle 用 Sister Corita Kent 的一句話收尾：「沒有什麼是錯誤。沒
 
 ## 製作說明
 
-本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿：Claude Sonnet 5.5 統籌、撰稿、查證、譯文修詞、審稿與潤稿，Gemini 4 Hydrogen（agy）聽音、讀投影片與翻譯，Codex 生成插畫並協助唯讀審稿；未使用 Opus。逐字稿為 Whisper 轉錄並依 YouTube 機器字幕與投影片修正專名，仍可能有誤；第七節的範例取自投影片，講者口頭未逐一說明。
+本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿：Claude Sonnet 5.5 統籌、撰稿、查證、譯文修詞、審稿與潤稿，Gemini 4 Hydrogen（agy）聽音、讀投影片與翻譯，Codex 生成插畫、在投影片原圖上換成繁中並協助唯讀審稿；未使用 Opus。逐字稿為 Whisper 轉錄並依 YouTube 機器字幕與投影片修正專名，仍可能有誤；第七節的範例取自投影片，講者口頭未逐一說明。
 
-本機其他頁面：[全文譯本](translation-zh.html)　[中英雙語字幕播放器](player.html)
+本機其他頁面：[全文譯本](translation-zh.html)　[中英雙語字幕播放器](player.html)　[投影片中譯](slides-zh.html)
 
 ## 來源清單
 

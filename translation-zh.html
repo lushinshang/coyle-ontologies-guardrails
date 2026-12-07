@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Ontologies as Guardrails for Agents（非官方繁中譯文）</title>
+<meta name="description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉全文繁中譯本；非官方翻譯。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Ontologies as Guardrails for Agents（非官方繁中譯文）">
+<meta property="og:description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉全文繁中譯本；非官方翻譯。">
+<meta property="og:image" content="https://lushinshang.github.io/coyle-ontologies-guardrails/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ontologies as Guardrails for Agents（非官方繁中譯文）">
+<meta name="twitter:description" content="Frank Coyle〈Ontologies as Guardrails for Agents〉全文繁中譯本；非官方翻譯。">
+<meta name="twitter:image" content="https://lushinshang.github.io/coyle-ontologies-guardrails/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/coyle-ontologies-guardrails/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="章節 1：開場（00:00）">1·00:00</a></li><li><a href="#sec-2" title="章節 2：agentic AI 遇上本體（01:45）">2·01:45</a></li><li><a href="#sec-3" title="章節 3：語言模型為什麼需要護欄（03:23）">3·03:23</a></li><li><a href="#sec-4" title="章節 4：迴圈與可計算性（05:41）">4·05:41</a></li><li><a href="#sec-5" title="章節 5：agent 工具迴圈的內部（07:27）">5·07:27</a></li><li><a href="#sec-6" title="章節 6：護欄放在哪裡（09:09）">6·09:09</a></li><li><a href="#sec-7" title="章節 7：Claude Code hooks（11:31）">7·11:31</a></li><li><a href="#sec-8" title="章節 8：建本體之前先定義詞彙（13:27）">8·13:27</a></li><li><a href="#sec-9" title="章節 9：重用既有本體（16:21）">9·16:21</a></li><li><a href="#sec-10" title="章節 10：OntoExplorer（18:33）">10·18:33</a></li><li><a href="#sec-11" title="章節 11：RDFS 與 OWL 推論（20:28）">11·20:28</a></li><li><a href="#sec-12" title="章節 12：驗證、政策與出處（24:16）">12·24:16</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>Ontologies as Guardrails for Agents（非官方繁中譯文）</h1>
+<p class="byline">原演講：AI Engineer，2026-11-29 上傳　譯本整理：2026-12-07</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>非官方翻譯，由 AI 模型翻譯與審校，未經人工校稿；英文來源為 Whisper 轉錄（專名已依 YouTube 機器字幕與投影片修正）。原演講版權屬 AI Engineer 與講者 Frank Coyle，若有出入以原片為準。</p></aside>
+<p>原影片：<a href="https://www.youtube.com/watch?v=438fSpJ-FjE" target="_blank" rel="noopener noreferrer">AI Engineer，2026-11-29</a></p>
+<p>本機其他頁面：<a href="index.html">深度導讀</a>　<a href="player.html">雙語字幕播放器</a></p>
+<hr>
+<h2 id="sec-1">章節 1：開場（00:00）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=0s" target="_blank" rel="noopener noreferrer">00:00</a> 謝謝各位。很高興見到大家。很開心來到舊金山這個科技的絕佳溫床。昨晚我就在想這場研討會，想著我們都聚在這裡，焦點都在 AI 上，對吧，這就是我們大家正在投入的事。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=36s" target="_blank" rel="noopener noreferrer">00:36</a> 回到 1983 年，我來到舊金山，就是因為當時一項令人興奮的技術正要爆發，就像現在這裡一樣。當時吸引我前來的活動就是 West Coast Computer Faire（西岸電腦展）。West Coast Computer Faire 是一個擺滿了攤位桌的展覽。當時的重頭戲就是晶片。那是個開端，當時 Intel 推出了 8080 晶片，Motorola 推出了 6502，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=74s" target="_blank" rel="noopener noreferrer">01:14</a> 所有的年輕駭客都在組裝自己的電路板，而這也正是 Steve Wozniak 和 Steve Jobs 帶著 Apple II 來展示他們如何把電路板裝進去的場合，當時周圍湧現了極大的興奮熱潮。我現在在這裡也看到了同樣的景象，只不過我們關注的不再是晶片本身，而是晶片帶給我們的成果：AI 與大型語言模型。這就是我今天演講的主題。我們正處於一個 AI 為我們帶來了我所謂「兩條脈絡」的世界。</p>
+<h2 id="sec-2">章節 2：agentic AI 遇上本體（01:45）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=114s" target="_blank" rel="noopener noreferrer">01:54</a> 一邊是 agentic AI，這可以追溯到 AI 發展的早期。John McCarthy 定義了「人工智慧」這個詞彙。Marvin Minsky 提出了《心智社會》（Society of Mind）的概念，人們開始探索這些想法。另一邊則是本體（ontology）。說到本體，這個詞會嚇到很多人。它可以追溯到古希臘人的早期，亞里斯多德，關於存有的理論。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=147s" target="_blank" rel="noopener noreferrer">02:27</a> 隨著時間推移，人們對它的看法也出現了一些轉變。Quine（蒯因）：約束變數的值。而 Gruber 的定義是：對共享概念化的形式化規格說明。這正是我們現在需要的，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=165s" target="_blank" rel="noopener noreferrer">02:45</a> 因為我們正處在一個機率式的 AI 世界裡。所以我們現在看到一個新名詞正在興起，神經符號 AI（neuro-symbolic AI）。神經符號 AI 將 agent 的大型語言模型宇宙，與更正式的邏輯系統結合起來，也就是與本體相關的系統。有一種理解方式是：內部是機率式的推論，外部是邏輯上的約束。</p>
+<h2 id="sec-3">章節 3：語言模型為什麼需要護欄（03:23）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=203s" target="_blank" rel="noopener noreferrer">03:23</a> 那麼，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=208s" target="_blank" rel="noopener noreferrer">03:28</a> 我們為什麼需要這個？</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=212s" target="_blank" rel="noopener noreferrer">03:32</a> 在與大型語言模型互動時，我們為什麼需要知識來釐清事物？這些傢伙不是超級聰明的嗎？大家都在談論 AGI、超級智慧，說它要接管世界了。我們為什麼還要擔心呢？這些東西這麼聰明。它們為什麼需要護欄？嗯，最根本的原因是，正如各位所知，LLM 並不儲存事實。它不是資料庫。LLM 吸收了外面所有的知識，包括網頁、文件、書籍、網站。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=247s" target="_blank" rel="noopener noreferrer">04:07</a> 所有的一切都被帶進了它的小宇宙裡。結果它……你們可能……我們在想，我不太確定要不要往那條路走，但它確實存在於一個多維空間，一個由嵌入向量（embedding）定義的潛在空間之中。你的嵌入向量就是 4,096 個數字。這些數字代表什麼？它們代表空間中的點。而 LLM 就是在那個空間裡嘗試做出決策，試圖弄清楚你想要什麼。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=279s" target="_blank" rel="noopener noreferrer">04:39</a> 它並不是在查詢事實。幻覺並不是一個缺陷。它們是系統的一部分，因為它們是機率式的。我們也不是小小的事實機器。我們會夢想未來。我們會思考超出我們所處範疇以外的事物。不管我們喜不喜歡，這就是 LLM 正在做的事。所以我喜歡用一種方式來思考：LLM 就只是盒中大腦。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=314s" target="_blank" rel="noopener noreferrer">05:14</a> Token 進去，token 出來。它們就是這樣的存在。它們就是這種東西。那麼問題來了，為什麼人們對大型語言模型這麼害怕？說它就要接管世界了。這個小傢伙就要統治我們了。為什麼我們現在會這樣想？</p>
+<h2 id="sec-4">章節 4：迴圈與可計算性（05:41）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=341s" target="_blank" rel="noopener noreferrer">05:41</a> 答案是這些小傢伙能跑迴圈。我們都在談論迴圈之類的東西。迴圈到底帶來了什麼？它在這個方程式裡加入了什麼？</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=356s" target="_blank" rel="noopener noreferrer">05:56</a> 讓我們把時間往回推幾年。在程式語言發展的早期，人們曾有過激烈的爭論。我的程式語言 COBOL 才是處理資料的最佳程式語言。不，FORTRAN 才是最適合科學計算的語言。Lisp，喔，Lisp，John McCarthy 的括號語言。這才是屬於 AI 的語言。哪一個最好呢？有兩個人，Böhm 和 Jacopini，做了一個證明。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=388s" target="_blank" rel="noopener noreferrer">06:28</a> 他們指出任何具備循序結構（做這個、做那個、再做那個）、條件判斷（if then），以及迴圈的語言，都是圖靈可計算的，意思是它們有能力計算任何可以被計算出來的東西。所以我們對這些 LLM 做的事，就是賦予了它們控制迴圈的能力。這也是為什麼，既然它們能做任何可計算的事，人們就會有點擔心，因為使用它們的是人，而這才是問題所在。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=425s" target="_blank" rel="noopener noreferrer">07:05</a> 但如果把迴圈當成一種典範來看，Boris Cherny 就說過，我的工作就是寫迴圈。而 OpenClaw 的 Peter Steinberger 也說，要設計能向你的 agent 發出提示詞的迴圈。所以我想稍微深入探討這個概念，好讓大家了解我們接下來要往哪裡走。在幕後，這個迴圈到底長什麼樣子？</p>
+<h2 id="sec-5">章節 5：agent 工具迴圈的內部（07:27）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=452s" target="_blank" rel="noopener noreferrer">07:32</a> 我來帶大家看看迴圈內部真正的樣子。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=457s" target="_blank" rel="noopener noreferrer">07:37</a> 想像一下，桌上有一個我們的盒中大腦，周圍圍繞著這些小角色。那就是我們的 Python 程式碼。是負責實際做事的程式碼。左邊這個小傢伙的工作是什麼？他的工作是接收你的提示詞，把它轉成 token，然後送進盒中大腦裡。除了把你的提示詞送進盒中大腦之外，同時送進去的還有「有哪些工具可用」的資訊。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=489s" target="_blank" rel="noopener noreferrer">08:09</a> 於是我們說：嘿，LLM，這是使用者想要的東西。這是我手邊可用的工具。我該怎麼做？因為這些小傢伙完全不知道使用者在問什麼。它們只是把內容轉成 token 然後送進去。LLM 就說：好，這就是你要做的事。你給了我 10 個工具。使用工具 B。這是我要你使用的參數。我什麼都做不了。我只是個盒中大腦。但你們可以。於是它把那些資訊傳出去。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=520s" target="_blank" rel="noopener noreferrer">08:40</a> 然後它們就出發去執行。它們跑完程式碼，回來並說：這是結果。把結果送回 LLM，LLM 拿到結果後，會把它包裝成非常客氣、措辭優美的樣子：喔，你真是個大好人。你真是個天才。這是你的答案。所以實際上就是這樣運作的。那麼，這對我們進行控制與組織有什麼幫助？</p>
+<h2 id="sec-6">章節 6：護欄放在哪裡（09:09）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=549s" target="_blank" rel="noopener noreferrer">09:09</a> 把 agent 迴圈想成一個資料流。只要把 while 迴圈的結構攤開來，你就會得到歷史上非常有效的一種系統建模方式，也就是自 1960 年代就一直存在的資料流程圖。而如果你把迴圈想成資料流，你現在就有機會把你的護欄放在迴圈的各個步驟之間。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=584s" target="_blank" rel="noopener noreferrer">09:44</a> 在那裡你就能控制 LLM 可能發生的狀況。那就是你設置護欄的機會。如果你看一點程式碼，這裡就是呼叫 LLM 的 while 迴圈。這有點像你使用 API 時會寫的東西。所以你基本上就是在發起一次呼叫。你把使用者的請求傳進去。回應出來了。而 LLM 的運作方式是，當它們停下來時，會告訴你它們為什麼停下來。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=618s" target="_blank" rel="noopener noreferrer">10:18</a> 所以會有一個停止原因（stop reason）。停止原因有好幾種，這是一個非常基礎的範例。但 LLM 停下來的原因有好幾種。一種是：我已經完成你要求我做的事了。或是你的 token 用完了。所以我停下來，因為你沒有付費買更多。或是你要我執行一個工具，而這就是你接下來該做的。所以它停下來的原因有好幾種。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=649s" target="_blank" rel="noopener noreferrer">10:49</a> 因此你查看這個原因然後說：好，如果停止原因不等於工具使用（tool use），那就是其他情況，我可以離開這裡了。但如果是的話，那好，就去進行工具呼叫。去進行工具呼叫。所以你可以進行工具呼叫，然後這就給了你一個檢查的機會。你可以檢查、驗證送進工具的輸入結構。接著當工具完成它的工作時，你可以檢視輸出，看看它是否符合你正在處理的語意，並驗證結果。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=682s" target="_blank" rel="noopener noreferrer">11:22</a> 接下來我會向大家展示一些工具，像是 SPARQL 和 SHACL 等等，可以幫你做到這一點。有趣的是，各大前沿模型並沒有忽略這一點，它們為我們提供了一個非常重要的功能，叫做 hook。</p>
+<h2 id="sec-7">章節 7：Claude Code hooks（11:31）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=701s" target="_blank" rel="noopener noreferrer">11:41</a> 所以 hook，你可以把 hook 想成設置護欄的機會。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=708s" target="_blank" rel="noopener noreferrer">11:48</a> 像是 Claude，你也知道，Anthropic 的 Claude 會隨時間調整這些機制，所以你必須多加留意。但目前來說，這是一個非常有趣的模型。當你執行這些動作中的任何一項時，它們會觸發事件。所以有工作階段事件，像是工作階段開始、工作階段結束。不過當你送出提示詞時，會有 UserPromptSubmit 事件。你可以設定一個 hook，這樣當使用者送出他們的提示詞時，你就會收到通知。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=742s" target="_blank" rel="noopener noreferrer">12:22</a> 好，這就是進行一些處理的機會。還有權限請求（permission request）。所以現在這些功能你都可以直接使用，不需要把東西插進程式碼本身。你只需要定義 hook 就好了。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=760s" target="_blank" rel="noopener noreferrer">12:40</a> 所以有 PreToolUse 事件。每次工具準備要呼叫時，就會觸發一個 PreToolUse 事件。而且你可以捕捉那個事件。而且你可以對它做一些處理。PostToolUse 事件時，你可以抓取那個事件並對它做一些處理。所以要知道，Claude 都有提供這些服務，其他好幾個模型也有提供。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=794s" target="_blank" rel="noopener noreferrer">13:14</a> 好，這就是這場演講的 A 部分，算是先打個基礎，說明 LLM 是什麼以及它如何運作。接下來談本體（ontology）。</p>
+<h2 id="sec-8">章節 8：建本體之前先定義詞彙（13:27）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=807s" target="_blank" rel="noopener noreferrer">13:27</a> 好，本體是個大字眼。亞里斯多德說，所有人天生都渴望求知。存在的本質是什麼？好，這些都是相當艱深的哲學問題。但我想要在這裡花點時間。我想請各位回答一個非常重要的本體論的問題，這將為你們想用本體做的任何事情鋪路。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=837s" target="_blank" rel="noopener noreferrer">13:57</a> 所以請戴上你們的哲學家帽子，我想請你們思考這個問題的答案。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=847s" target="_blank" rel="noopener noreferrer">14:07</a> 熱狗算不算三明治？</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=852s" target="_blank" rel="noopener noreferrer">14:12</a> 我在芝加哥講過這場演講。我在芝加哥講過其中一部分。演講結束後，一位女士走過來跟我說，上週末我們家辦烤肉，我先生負責掌廚。他打算烤漢堡和熱狗。等我走出去看的時候，才發現他忘了買熱狗麵包。我就跟他說，親愛的，這裡沒有熱狗麵包耶。結果他說，別擔心。我們把熱狗夾在兩片麵包中間就好，沒問題的。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=885s" target="_blank" rel="noopener noreferrer">14:45</a> 而那場關於熱狗定義的討論，差點就終結了他們的婚姻。這件事之所以重要，是因為當你想建立一個本體時，或是一個知識庫時，要把定義確立下來，而且讓每個人都對這些定義達成共識。因為有人覺得熱狗是三明治嗎？那覺得不是三明治的呢？我的意思是，如果你走進一家三明治店，點了火腿三明治、點了牛肉三明治，你不會，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=916s" target="_blank" rel="noopener noreferrer">15:16</a> 如果店員給你一根熱狗，或是你去熱狗攤結果他們給你一個三明治，你一定會很不高興。好，所以我建立了一個，其實我還沒建立啦，但我想到可以用一個階梯，算是一種階層結構來處理這個問題。最底層是技術，呃，是分類體系（taxonomy）。所以熱狗是三明治嗎？先對你們的詞彙表達成共識。你們組織是用哪些詞彙來稱呼某個東西？</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=946s" target="_blank" rel="noopener noreferrer">15:46</a> 很多時候會有不同的詞彙。好，那沒關係。把同義詞定義好。好嗎？所以一旦有了分類體系，我們就要進到本體，在這裡我們要定義能夠支援推論的類別和屬性。接著從那裡出發，你就能建立知識圖譜，也就是你所屬領域的實際事實與實際細節。等到那一步完成後，你就可以考慮加上護欄，強制執行限制條件與規則。</p>
+<h2 id="sec-9">章節 9：重用既有本體（16:21）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=981s" target="_blank" rel="noopener noreferrer">16:21</a> 那麼該怎麼快速啟動這個流程呢？這是我目前算是在處理的問題之一，因為很多人在這整個流程的起步階段都覺得很困難。我希望你們知道，外面已經有許多現成的本體了。像是 Schema.org、FOAF（也就是 friend of a friend）。所以想法就是善用外面已經有的東西、經過時間累積發展出來的成果，並使用那些詞彙。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1012s" target="_blank" rel="noopener noreferrer">16:52</a> 在某種程度上，這是在模擬專家系統。這可能是，這是一種方式，專家系統，我早期曾參與過專家系統。後來它們算是慢慢消失了，因為無法擴展規模。但我們並不需要去擴展專業知識的規模。專業知識就是你自己在組織裡定義將要用於自身流程的規則，好嗎？你可以由上而下取得，找一位專家來擬定細節，或者你也可以由下而上。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1045s" target="_blank" rel="noopener noreferrer">17:25</a> 看看你的客戶都在問你什麼？他們使用的是哪些詞彙？那些詞彙就應該放進你的本體裡。另外，我喜歡有點瘋狂的比喻。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1059s" target="_blank" rel="noopener noreferrer">17:39</a> 所以我創造了這個說法，我以前很常打籃球。我稱之為「本體擋拆」。在場有人打籃球嗎？有人嗎？那你們應該知道擋拆吧。有人幫你擋人，然後你順勢切入。所以概念就是你從既有的詞彙中挑選（pick），然後順勢切入（roll）籃框完成灌籃。這個比喻並不完美，但它……希望它能對你們有幫助。所以從借用現有本體的詞彙開始吧。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1090s" target="_blank" rel="noopener noreferrer">18:10</a> 有一個東西叫做 FOAF，也就是 friend of a friend。它是為了表示社群網路中的知識而建模的。Schema.org 裡面有很多東西。他們定義了訂單、客戶，還有各種標準的東西。還有一個叫做 SKOS 的東西，它有概念性的，就是怎麼定義概念並加以排列。</p>
+<h2 id="sec-10">章節 10：OntoExplorer（18:33）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1113s" target="_blank" rel="noopener noreferrer">18:33</a> 所以要善加利用這些資源。所以我最近寫了這個小程式，現在已經上線了，你們現在就可以上去看，在我網站 Code Supreme AI 上的 OntoExplorer，這其實是在向寫出〈Love Supreme〉的 John Coltrane 致敬，我不知道在場有沒有認識爵士樂手的朋友，但這個小程式可以讓你輸入對自己領域的描述，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1143s" target="_blank" rel="noopener noreferrer">19:03</a> 裡面也有幾個範例領域可以選擇，它會在上面顯示一些資訊。然後你會看到這個小畫面，你可以往下捲動，它就會列出與你在那個文字框中輸入的描述相關的現有本體。你也可以把文件放進去。它能給你命名的來源靈感，因為把關鍵名稱套用到你的本體上，往往是最困難的部分。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1179s" target="_blank" rel="noopener noreferrer">19:39</a> 所以你可以看到，在這個小範例中，看起來 FOAF 有 12 個相關詞彙，還有 SKOS。我覺得這很有用，或者說大家覺得很有用，因為你可以往下捲動。而且當你點選其中任何一個本體時，右邊就會出現一段簡短的說明，告訴你它是設計來做什麼的，以及與它相關的一些詞彙有哪些。這裡還有另一個。有一個是用於出處（provenance）的，這可是件大事。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1209s" target="_blank" rel="noopener noreferrer">20:09</a> 也就是東西是從哪裡來的。它有三個核心概念，說明在出處裡你有實體，還有產生這些實體的活動，然後你有可能是人類或電腦程式的 agent，負責驗證這件事。所以這會相當有用。</p>
+<h2 id="sec-11">章節 11：RDFS 與 OWL 推論（20:28）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1228s" target="_blank" rel="noopener noreferrer">20:28</a> 這就是你的分類體系。那本體的部分呢？本體的部分指的是把這些詞彙拿來定義階層結構。階層結構非常重要。我們人類就是喜歡階層結構。我們總是在建立階層結構。公司有階層結構。服務也有階層結構。所以人、客戶，這個概念，請用物件導向的方式去想。這就是那種帶有階層、子類別的物件導向概念。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1259s" target="_blank" rel="noopener noreferrer">20:59</a> 所以客戶是一種人，而尊榮客戶是一種客戶，同時也是一種人。這些就是其中的一些概念。然後你再定義你的屬性。有一些工具可以用。有個東西叫做 RDFS。比方說有人，你正試著定義客戶和產品之間的關係。也就是客戶訂購產品。於是你定義了「訂購」這個關係。接著透過 RDFS，你就可以說，每當我看到一筆訂購關係時，我就能推論左邊的實體是客戶。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1298s" target="_blank" rel="noopener noreferrer">21:38</a> 而右邊的實體是產品。在這個 RDFS 裡，定義域是客戶，值域則是產品。現在你就在進行推論了，你在產生新的三元組集合，而這就是，知識圖譜的基礎，而這現在為你提供了額外資訊，讓你可以針對它建立查詢。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1326s" target="_blank" rel="noopener noreferrer">22:06</a> 透過一種叫做 OWL（也就是 Web Ontology Language）的技術，針對你的屬性，你可以說這是一個遞移屬性，這代表如果科羅拉多在美國，而丹佛在科羅拉多，那我就可以推論丹佛在美國。這個屬性會往下傳遞。你可以設定反向屬性。通常我們會用單向的方式來定義關係，例如 Anna 訂購了一個馬克杯，</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1358s" target="_blank" rel="noopener noreferrer">22:38</a> 但接著你可以指定，如果把它反過來，屬性就會變成「被……訂購」。這讓你可以建立查詢。全部有誰？誰訂購了我的……、被誰訂購的，你可以改變你的問法。你把事實放進去，正反兩面都能切換。再來你可以有函數屬性（functional property），意思是真的只有一個。而且如果你有兩個詞彙，OWL 的 sameAs 就會把它們合併在一起。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1390s" target="_blank" rel="noopener noreferrer">23:10</a> 兩個名稱就會指向同一個實體。還有好幾件像這樣的事情可以做。現在，我覺得這件事有趣的地方在於，很多人沒有意識到的是，屬性本身，你回到關聯式資料庫世界的實體關聯圖來看，關聯基本上就只是把兩個東西連起來而已。在知識圖譜裡，關聯本身就是一個實體，它可以擁有自己的屬性。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1422s" target="_blank" rel="noopener noreferrer">23:42</a> 所以如果我定義了一個叫做「訂購」的屬性，那我就可以把建立者附加到它上面。這是什麼時候建立的？這筆資訊的來源是什麼？你可以為裡面所有的關聯取得出處資訊。這就是當你用這種格式來設定時所獲得的功能。接下來下一個部分就是知識圖譜，也就是系統裡面的事實。</p>
+<h2 id="sec-12">章節 12：驗證、政策與出處（24:16）</h2>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1456s" target="_blank" rel="noopener noreferrer">24:16</a> 好，我只想快速帶過一下這些工具。這些是一些可用的輔助工具。Pydantic，可以幫你確認資料是否格式正確。SHACL，資料符不符合形狀（shape）？SPARQL，幫你問：這個說法是真的嗎？SWRL，讓你可以把規則放進去，用來定義政策。我有幾張投影片會多講一點細節，但基本上這些就是你可以加進去的護欄。所以 Pydantic 可以讓你捕捉驗證錯誤。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1489s" target="_blank" rel="noopener noreferrer">24:49</a> 比方你說我的退款必須有一個由正規表達式定義的欄位。所以如果 LLM 給你的東西不符合，你就能把它攔下來。SHACL 則是針對你 JSON 形狀的護欄。你可以檢查形狀，設定最小數量、最大數量。這些會強制規範你的欄位。SPARQL 是用於這些關聯的查詢語言。你可以組織問題，向知識庫發問。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1521s" target="_blank" rel="noopener noreferrer">25:21</a> 然後你可以設定規則、邏輯規則，這套規則語言。所以這一切都圍繞著本體。所以善用這個詞彙宇宙吧。好，時間差不多了，不過政策與治理呢？還有其他工具。看看 ODRL 吧。看看用於出處（provenance）的 PROV-O 吧。搜尋一下，你就會全部找到。</p>
+<p><a href="https://www.youtube.com/watch?v=438fSpJ-FjE&amp;t=1551s" target="_blank" rel="noopener noreferrer">25:51</a> 那麼我就用我的教學理念來作結。帶著它前行。沒有什麼是錯誤。沒有贏，也沒有失敗，只有創作。這句話出自 Sister Corita Kent，並由前衛音樂家 John Cage 發揚光大。所以如果你想要 OntoExplorer 和我的網站，就在那裡了。好，非常感謝。出發吧，而且當你吃熱狗時，想想本體。</p>
+</article></main>
+<footer>
+<p>本頁為非官方繁體中文翻譯，由 AI 模型翻譯與審校，未經人工校稿。原演講版權屬 AI Engineer 與講者，僅供閱讀與研究；若有出入，以原片為準。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button><img src="" alt=""></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img'), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+</body>
+</html>

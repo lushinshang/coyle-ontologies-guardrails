@@ -12,7 +12,7 @@
 🪜 一把四階梯子：先讓大家對「退款」「損壞」用同一套說法，再定出類別與關係讓機器能推論，再放進實際的訂單與顧客資料，最後才是強制執行的規則
 🧾 投影片用同一個退款 agent 示範：agent 想退 900、上限只有 500，呼叫當場被擋；想寫入一筆沒有對應訂單的退款，寫入被拒；說「訂單 A-91 是 Raj 下的」，一查圖譜是 Ana，回答被攔下
 
-說穿了很老派：寫護欄之前，團隊先把「什麼算退款」吵清楚。至於熱狗算不算三明治，留給你們家烤肉時吵（笑）。
+說穿了很老派：寫護欄之前，團隊先把「什麼算退款」說清楚。
 
 AI導讀：https://lushinshang.github.io/coyle-ontologies-guardrails/
 AI投影片中譯：https://lushinshang.github.io/coyle-ontologies-guardrails/slides-zh.html

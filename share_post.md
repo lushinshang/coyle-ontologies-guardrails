@@ -15,4 +15,5 @@
 說穿了很老派：寫護欄之前，團隊先把「什麼算退款」吵清楚。至於熱狗算不算三明治，留給你們家烤肉時吵（笑）。
 
 AI導讀：https://lushinshang.github.io/coyle-ontologies-guardrails/
+AI投影片中譯：https://lushinshang.github.io/coyle-ontologies-guardrails/slides-zh.html
 影片（英文）：https://www.youtube.com/watch?v=438fSpJ-FjE
